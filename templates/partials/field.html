@@ -1,6 +1,6 @@
 <div class="{{ wrap|default:'' }}">
   <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
   {{ field }}
-  {% if field.help_text %}<p class="mt-1.5 text-xs text-subtle">{{ field.help_text }}</p>{% endif %}
-  {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  {% comment %}A <div>, not a <p>: some help texts (Django's password rules) are lists, and a list inside a <p> breaks out of it and loses the hint styling. The hint gives way to the error so the same advice isn't shown twice.{% endcomment %}
+  {% if field.errors %}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}{% elif field.help_text %}<div class="mt-1.5 text-xs text-subtle">{{ field.help_text }}</div>{% endif %}
 </div>
