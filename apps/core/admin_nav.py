@@ -60,6 +60,12 @@ def new_messages(request):
     return _count(ContactMessage.objects.filter(status=ContactMessage.Status.NEW))
 
 
+def registrations_to_review(request):
+    from apps.registrations.models import Registration
+
+    return _count(Registration.objects.filter(status=Registration.Status.PENDING_REVIEW))
+
+
 def orders_today(request):
     from django.utils import timezone
 

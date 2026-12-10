@@ -173,7 +173,28 @@
 </section>
 {% endif %}
 
-{% if event.status == "on_sale" and min_price is not None %}
+{% if event.is_registration and event.status == "on_sale" %}
+{% comment %}Registration events: a floating "Register now" that slides in whenever the registration panel (with its
+own button) is off screen, so it never covers the panel or the share buttons. Phones: a bar at the bottom.
+Larger screens: a pill in the corner.{% endcomment %}
+<div x-data="ticketBar()" x-cloak class="pointer-events-none fixed inset-x-0 bottom-0 z-40 lg:inset-x-auto lg:bottom-7 lg:right-7">
+  <div class="pointer-events-auto border-t border-line glass pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out lg:hidden" :class="!show && 'translate-y-[110%]'">
+    <div class="container-x flex items-center justify-between gap-3 py-3">
+      <div class="min-w-0">
+        {% if min_price is not None %}<p class="text-xs text-muted">{% translate "Registration" %}</p>
+        <p class="price truncate text-lg font-bold leading-tight">{% if min_price == 0 %}{% translate "Free" %}{% else %}{{ min_price|taka }}{% endif %}{% if max_price != min_price %} – {{ max_price|taka }}{% endif %}</p>
+        {% else %}<p class="truncate text-sm font-semibold">{{ event.title }}</p>{% endif %}
+      </div>
+      <a href="{% url 'registrations:register' event.slug %}" class="btn-primary min-w-0 max-w-[62%]"><span class="truncate">{{ event.register_label }}</span>{% icon "arrow-right" "w-4 h-4 shrink-0" %}</a>
+    </div>
+  </div>
+  <a href="{% url 'registrations:register' event.slug %}" :class="!show && 'invisible opacity-0 translate-y-4'"
+     class="pointer-events-auto hidden max-w-[24rem] items-center gap-2.5 rounded-full bg-brand px-6 py-3.5 text-base font-semibold text-on-brand shadow-(--shadow-float) ring-1 ring-inset ring-white/15 transition-[opacity,translate,visibility,scale,filter] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-110 active:scale-95 lg:inline-flex">
+    {% icon "ticket" "w-5 h-5 shrink-0" %}<span class="truncate">{{ event.register_label }}</span>{% icon "arrow-right" "w-4 h-4 shrink-0" %}
+  </a>
+</div>
+<div class="h-16 lg:hidden" aria-hidden="true"></div>
+{% elif event.status == "on_sale" and min_price is not None %}
 {# Phones: keeps "Get tickets" in reach while reading; hidden whenever the ticket panel itself is on screen. #}
 <div x-data="ticketBar()" x-show="show" x-cloak x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-full" x-transition:leave="transition duration-200 ease-in" x-transition:leave-end="translate-y-full"
      class="fixed inset-x-0 bottom-0 z-40 border-t border-line glass pb-[env(safe-area-inset-bottom)] lg:hidden">

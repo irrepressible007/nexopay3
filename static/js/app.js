@@ -274,6 +274,25 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  /* Registration form: the chosen option sets the price, whether payment is asked now, and which
+     questions apply (a question meant for other options hides, and its fieldset is disabled so it
+     isn't sent). `options` = {id: {paid, total}}. */
+  Alpine.data("regForm", (options, review, selected) => ({
+    options,
+    review,
+    option: selected || "",
+    busy: false,
+    get chosen() { return this.options[this.option] || null; },
+    get paid() { return !this.review && !!this.chosen && this.chosen.paid; },
+    applies(list) { return !list || String(list).split(",").includes(String(this.option)); },
+    init() {
+      // Sent back with mistakes: bring the first answer to fix into view.
+      const first = this.$root.querySelector(".field-error");
+      if (first) this.$nextTick(() => first.closest("section, div").scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" }));
+      window.addEventListener("pageshow", () => { this.busy = false; });
+    },
+  }));
+
   /* Announcement bar a visitor can close; it stays closed until its text changes (`key`). */
   Alpine.data("announcement", (key) => ({
     open: true,

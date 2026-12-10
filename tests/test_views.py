@@ -97,6 +97,18 @@ class TestCheckoutViews:
         assert response.status_code == 302 and "/payments/test-gateway/" in response["Location"]
         assert order.status == Order.Status.PENDING_PAYMENT and order.delivery_email == "rahim@example.com"
 
+    def test_free_tickets_go_straight_to_the_confirmation(self, client, buyer, event):
+        free = TicketTypeFactory(event=event, price="0")
+        client.force_login(buyer)
+        response = client.post(reverse("orders:checkout", args=[event.slug]), {
+            f"q_{free.pk}": 1, "buyer_name": "Rahim", "buyer_phone": "01812345678",
+            "delivery_email": "rahim@example.com", "agree": "on",
+        }, follow=True)
+        order = Order.objects.get(user=buyer)
+        assert order.status == Order.Status.PAID
+        assert response.redirect_chain[0][0] == order.get_absolute_url() + "?paid=1"
+        assert not list(response.context["messages"])  # no "payment method not available" error
+
     def test_other_users_cannot_see_an_order(self, client, buyer, event, ticket_type):
         order = start_checkout(**checkout_kwargs(buyer, event, {ticket_type.pk: 1}))
         client.force_login(UserFactory())

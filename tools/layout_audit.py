@@ -28,9 +28,11 @@ VIEWPORTS = {
 
 PUBLIC = ["/", "/bn/", "/events/", "/bn/events/", "/events/stress-event/", "/bn/events/stress-event/", "/faq/",
           "/p/about/", "/contact/", "/accounts/login/", "/bn/accounts/signup/", "/accounts/password/reset/",
-          "/organizers/apply/", "/events/?category=stress-category&status=live"]
+          "/organizers/apply/", "/events/?category=stress-category&status=live", "/events/stress-registration/",
+          "/bn/events/stress-registration/"]
 BUYER = ["/checkout/stress-event/?q_{tt}=2", "/account/tickets/", "/account/orders/", "/account/profile/",
-         "/account/tickets/{code}/", "/bn/account/tickets/{code}/", "/orders/{order}/"]
+         "/account/tickets/{code}/", "/bn/account/tickets/{code}/", "/orders/{order}/",
+         "/events/stress-registration/register/", "/bn/events/stress-registration/register/", "/registrations/{reg}/"]
 ORGANIZER = ["/organizers/dashboard/", "/organizers/events/new/", "/organizers/events/stress-event/",
              "/organizers/events/stress-event/edit/", "/scan/", "/scan/stress-event/"]
 
@@ -119,7 +121,13 @@ def main():
                 continue
             groups = [(None, PUBLIC)]
             if ids:
-                groups.append((("stress-buyer@example.com", "stress12345!"), [u.format(**ids) for u in BUYER]))
+                buyer_urls = []
+                for u in BUYER:
+                    try:
+                        buyer_urls.append(u.format(**ids))
+                    except KeyError:  # an id that wasn't passed (e.g. "reg"): skip that page
+                        pass
+                groups.append((("stress-buyer@example.com", "stress12345!"), buyer_urls))
             groups.append((("stress-organizer@example.com", "stress12345!"), ORGANIZER))
             for creds, urls in groups:
                 ctx = browser.new_context(viewport={"width": w, "height": h}, is_mobile=mobile, has_touch=mobile,

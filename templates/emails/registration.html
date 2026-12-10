@@ -1,0 +1,41 @@
+{% load i18n %}<!doctype html>
+<html lang="{{ reg.language }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ event.title }}</title></head>
+<body style="margin:0;padding:0;background:#0c0c0f;font-family:'Hind Siliguri',Segoe UI,Roboto,Arial,sans-serif;color:#f2f2f4">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0c0c0f;padding:24px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#161619;border-radius:16px;overflow:hidden">
+        <tr><td style="background-color:{{ sitecfg.primary_color }};padding:28px 28px 22px">
+          <img src="{{ logo_url }}" alt="{{ sitecfg.site_name }}" height="28" style="height:28px;width:auto;display:block;border:0">
+          <div style="font-size:24px;line-height:1.25;font-weight:700;color:{{ sitecfg.on_brand_color }};margin-top:10px">{% if kind == "received" %}{% translate "Registration received" %}{% elif kind == "approved" %}{% translate "You're approved!" %}{% else %}{% translate "About your registration" %}{% endif %}</div>
+          <div style="font-size:16px;color:{{ sitecfg.on_brand_color }};margin-top:6px">{{ event.title }}</div>
+        </td></tr>
+        <tr><td style="padding:24px 28px">
+          <p style="margin:0 0 16px;font-size:15px;line-height:1.6">
+            {% if kind == "received" %}{% blocktranslate with name=reg.name %}Hi {{ name }}, thanks for registering. The organizer reviews every registration, and we'll email you again as soon as yours is approved.{% endblocktranslate %}
+            {% elif kind == "approved" %}{% blocktranslate with name=reg.name %}Hi {{ name }}, good news: your registration is approved. Pay now to confirm your place and get your pass.{% endblocktranslate %}
+            {% else %}{% blocktranslate with name=reg.name %}Hi {{ name }}, we're sorry: your registration wasn't approved this time.{% endblocktranslate %}{% endif %}
+          </p>
+          {% if reg.review_note %}<p style="margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#1f1f23;font-size:14px;line-height:1.6;white-space:pre-line">{{ reg.review_note }}</p>{% endif %}
+          <table role="presentation" width="100%" style="font-size:14px;line-height:1.6;color:#c8c8cd">
+            <tr><td style="color:#8e8e95;width:110px">{% translate "Registration" %}</td><td style="color:#fff;font-weight:600">{{ reg.reference }}</td></tr>
+            <tr><td style="color:#8e8e95">{% translate "Option" %}</td><td style="color:#fff">{{ reg.ticket_type.name }}</td></tr>
+            <tr><td style="color:#8e8e95">{% translate "When" %}</td><td style="color:#fff">{{ event.starts_at|date:"l, j F Y · g:i A" }}</td></tr>
+            <tr><td style="color:#8e8e95">{% translate "Where" %}</td><td style="color:#fff">{{ event.place }}</td></tr>
+          </table>
+          {% if kind != "rejected" %}
+          <div style="text-align:center;margin:26px 0 8px">
+            <a href="{{ link }}" style="display:inline-block;background:{{ sitecfg.primary_color }};color:{{ sitecfg.on_brand_color }};text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px">{% if kind == "approved" %}{% translate "Pay and get my pass" %}{% else %}{% translate "View my registration" %}{% endif %}</a>
+          </div>
+          {% endif %}
+          {% if rows and kind == "received" %}
+          <div style="margin:20px 0 8px;font-size:12px;letter-spacing:2px;color:#8e8e95">{% translate "YOUR ANSWERS" %}</div>
+          {% for row in rows %}<div style="padding:8px 0;border-top:1px solid #26262b;font-size:14px;line-height:1.5"><div style="color:#8e8e95">{{ row.label }}</div><div style="color:#fff;white-space:pre-line">{{ row.text }}</div></div>{% endfor %}
+          {% endif %}
+        </td></tr>
+      </table>
+      <p style="font-size:11px;color:#5f5f66;margin-top:14px">© {{ sitecfg.site_name }} · {{ site_url }}</p>
+    </td></tr>
+  </table>
+</body>
+</html>

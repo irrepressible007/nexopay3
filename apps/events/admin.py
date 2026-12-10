@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin, messages
 from django.db import transaction
 from django.db.models import Count, Q, Sum
@@ -14,8 +15,11 @@ from unfold.decorators import action, display
 
 from apps.core.admin_utils import export_csv, progress_bar
 from apps.payments.refunds import cancel_event
+from apps.registrations.schema import normalize_form, remap_options
+from apps.registrations.widgets import FormBuilderWidget
 
 from .models import Category, Event, TicketType
+from .services import unique_event_slug
 
 
 @admin.register(Category)
@@ -53,6 +57,38 @@ class TicketTypeInline(TabularInline, TranslationTabularInline):
     verbose_name_plural = _("Ticket types")
 
 
+class EventAdminForm(forms.ModelForm):
+    """Web address made from the English title (and kept unique); the registration form builder."""
+
+    class Meta:
+        model = Event
+        fields = "__all__"
+        widgets = {"registration_form": FormBuilderWidget}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if "slug" in self.fields:
+            self.fields["slug"].required = False
+        if "registration_form" in self.fields:
+            self.fields["registration_form"].required = False
+            widget = self.fields["registration_form"].widget
+            if self.instance.pk:
+                widget.options = [{"id": t.pk, "name": t.name} for t in self.instance.ticket_types.all()]
+                widget.preview_url = reverse("registrations:register", kwargs={"slug": self.instance.slug})
+
+    def clean_registration_form(self):
+        option_ids = set(self.instance.ticket_types.values_list("pk", flat=True)) if self.instance.pk else set()
+        # Only a form people will see has to be complete; a ticketed event may keep a draft one.
+        strict = self.data.get("kind") == Event.Kind.REGISTRATION
+        return normalize_form(self.cleaned_data.get("registration_form") or {}, option_ids=option_ids, strict=strict)
+
+    def clean(self):
+        data = super().clean()
+        if "slug" in self.fields and "slug" not in self.errors:
+            data["slug"] = unique_event_slug(data.get("slug") or data.get("title_en") or "", exclude_pk=self.instance.pk)
+        return data
+
+
 def _set_status(request, queryset, status, label):
     changed = 0
     for event in queryset.exclude(status__in=(status, Event.Status.CANCELLED)):
@@ -64,10 +100,13 @@ def _set_status(request, queryset, status, label):
 
 @admin.register(Event)
 class EventAdmin(ModelAdmin, TranslationAdmin):
+    form = EventAdminForm
+    prepopulated_fields = {"slug": ("title_en",)}  # fills in as the English title is typed
+    radio_fields = {"kind": admin.HORIZONTAL}
     list_display = ["event_header", "status_badge", "starts_at", "sales", "featured", "featured_rank"]
     list_editable = ["featured", "featured_rank"]
     list_filter = [
-        "status", "featured", ("starts_at", RangeDateTimeFilter), "categories", "city",
+        "status", "kind", "featured", ("starts_at", RangeDateTimeFilter), "categories", "city",
         ("organizer", AutocompleteSelectFilter),
     ]
     list_filter_submit = True
@@ -81,11 +120,13 @@ class EventAdmin(ModelAdmin, TranslationAdmin):
     actions = ["put_on_sale", "mark_coming_soon", "mark_ended", "feature", "unfeature", "duplicate", export_csv,
                "cancel_and_refund"]
     actions_row = ["row_view_on_site", "row_duplicate"]
-    actions_detail = ["detail_duplicate"]
+    actions_detail = ["detail_registrations", "detail_duplicate"]
     export_fields = ["title", "organizer", "status", "starts_at", "venue_name", "city", "sales", "featured"]
     fieldsets = (
         (_("Basics"), {"classes": ["tab"], "fields": ("organizer", "title", "slug", "summary", "categories", "status",
-                                                       ("featured", "featured_rank"))}),
+                                                       "kind", ("featured", "featured_rank"))}),
+        (_("Registration"), {"classes": ["tab"], "fields": ("registration_review", "register_button_text",
+                                                            "registration_form")}),
         (_("Date & ticket sales"), {"classes": ["tab"], "fields": (("starts_at", "ends_at"),
                                                                    ("sales_start_at", "sales_end_at"),
                                                                    "max_tickets_per_order")}),
@@ -165,9 +206,20 @@ class EventAdmin(ModelAdmin, TranslationAdmin):
         messages.warning(request, _("Cancelled. %(n)s refund(s) created: check Refunds for any needing manual "
                                     "processing.") % {"n": total})
 
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        event = form.instance
+        if event.is_registration and not event.ticket_types.exists():
+            messages.warning(request, _("People can't register yet: add at least one option on the Ticket types tab "
+                                        "(for example “Participant”, price 0, with the number of places)."))
+
     # --- row and page actions --------------------------------------------------------
     def has_duplicate_permission(self, request, object_id=None):
         return self.has_add_permission(request)
+
+    @action(description=_("Registrations"), url_path="registrations", icon="how_to_reg")
+    def detail_registrations(self, request, object_id):
+        return redirect(reverse("admin:registrations_registration_changelist") + f"?event__id__exact={object_id}")
 
     @action(description=_("View on site"), url_path="view-on-site")
     def row_view_on_site(self, request, object_id):
@@ -206,7 +258,9 @@ def duplicate_event(event: Event) -> Event:
             setattr(event, attr, f"{value} (copy)"[:200])
     event.save()
     event.categories.set(categories)
+    new_ids = {}
     for t in types:
+        old_id = t.pk
         t.pk = None
         t.id = None
         t._state.adding = True
@@ -214,4 +268,8 @@ def duplicate_event(event: Event) -> Event:
         t.sold_count = 0
         t.held_count = 0
         t.save()
+        new_ids[old_id] = t.pk
+    if event.registration_form:  # questions asked only for some options follow the copied options
+        event.registration_form = remap_options(event.registration_form, new_ids)
+        event.save(update_fields=["registration_form"])
     return event

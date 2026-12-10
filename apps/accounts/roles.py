@@ -13,12 +13,14 @@ ROLES = {
         "events.change_category",
     ],
     gettext_noop("Event manager"): [
-        "events.*", "organizers.view_organizerprofile", "organizers.change_organizerprofile", "orders.view_order",
+        "events.*", "registrations.*", "organizers.view_organizerprofile", "organizers.change_organizerprofile",
+        "orders.view_order",
         "tickets.view_ticket", "tickets.view_scanlog", "tickets.view_scanneraccess", "tickets.add_scanneraccess",
         "tickets.change_scanneraccess", "tickets.delete_scanneraccess",
     ],
     gettext_noop("Support agent"): [
-        "support.*", "orders.view_order", "tickets.view_ticket", "tickets.change_ticket", "accounts.view_user",
+        "support.*", "orders.view_order", "registrations.view_registration", "tickets.view_ticket",
+        "tickets.change_ticket", "accounts.view_user",
         "events.view_event", "payments.view_refund", "payments.add_refund",
     ],
     gettext_noop("Finance"): [

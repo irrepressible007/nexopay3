@@ -135,6 +135,17 @@ def ticket_panel(request, slug):
     """Live availability + selection form. Never cached — it reflects stock right now."""
     event, _public = _get_visible_event(request, slug)
     ticket_types = list(event.ticket_types.all())
+    if event.is_registration:
+        from apps.registrations.services import active_registrations, option_is_open, registration_state
+
+        mine = list(active_registrations(request.user, event))
+        taken = {r.ticket_type_id for r in mine}
+        for t in ticket_types:
+            t.is_open = option_is_open(t)
+            t.is_mine = t.pk in taken and not t.allow_quantity  # already registered: can't take it twice
+        return render(request, "registrations/_panel.html", {
+            "event": event, "options": ticket_types, "state": registration_state(event), "mine": mine,
+        })
     if request.user.is_authenticated:
         # One-per-person tickets this buyer already holds: say so here instead of failing at checkout.
         from apps.orders.models import Order, PurchaseClaim

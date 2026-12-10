@@ -77,5 +77,12 @@
       <li class="flex justify-between border-t border-line pt-2 font-semibold"><span>{% translate "Total" %}</span><span class="tabular-nums">{% if order.total == 0 %}{% translate "Free" %}{% else %}{{ order.total|taka }}{% endif %}</span></li>
     </ul>
   </div>
+  {% with reg=order.registration %}{% if reg %}
+  <a href="{{ reg.get_absolute_url }}" class="card group mt-4 flex items-center gap-4 p-5 transition-colors hover:bg-surface-2">
+    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-fg">{% icon "form" "w-5 h-5" %}</span>
+    <span class="min-w-0 flex-1"><span class="block font-semibold">{% translate "Your registration" %}</span><span class="block truncate text-sm text-muted">{% translate "See your answers" %} · <span class="font-mono">{{ reg.reference }}</span></span></span>
+    <span class="text-subtle transition-transform group-hover:translate-x-0.5">{% icon "chevron-right" "w-5 h-5" %}</span>
+  </a>
+  {% endif %}{% endwith %}
 </div>
 {% endblock %}

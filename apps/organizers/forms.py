@@ -1,13 +1,13 @@
 from django import forms
 from django.forms import inlineformset_factory
 from django.utils import timezone
-from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.forms import StyledFormMixin
 from apps.core.security import check_document, check_image_size
 from apps.core.utils import normalize_phone
 from apps.events.models import Category, Event, TicketType
+from apps.events.services import unique_event_slug
 
 from .models import OrganizerProfile
 
@@ -102,11 +102,7 @@ class EventForm(StyledFormMixin, forms.ModelForm):
     def save(self, commit=True):
         event = super().save(commit=False)
         if not event.slug:
-            base = slugify(event.title_en)[:180] or "event"
-            slug, n = base, 2
-            while Event.objects.filter(slug=slug).exists():
-                slug, n = f"{base}-{n}", n + 1
-            event.slug = slug
+            event.slug = unique_event_slug(event.title_en)
         if commit:
             event.save()
             self.save_m2m()

@@ -66,6 +66,9 @@ class Command(BaseCommand):
         from apps.tickets.models import ScanLog, Ticket
 
         # Orders/tickets are protected records; remove the stress ones explicitly (dev only).
+        from apps.registrations.models import Registration
+
+        Registration.objects.filter(event__slug__startswith="stress-").delete()
         orders = Order.objects.filter(event__slug__startswith="stress-")
         ScanLog.objects.filter(event__slug__startswith="stress-").delete()
         Refund.objects.filter(order__in=orders).delete()
@@ -165,4 +168,44 @@ class Command(BaseCommand):
         order = start_checkout(user=buyer, event=event, quantities={paid_tt.pk: 3}, buyer_name="Buyer",
                                buyer_phone="01999999992", delivery_email=buyer.email)
         mark_succeeded(new_attempt(order, "mock"), "STRESS-1")
-        self.stdout.write(f"Stress category id={cat.pk}; buyer stress-buyer@example.com / stress12345!")
+        reg = self._registration_event(org, buyer, starts)
+        self.stdout.write(f"Stress category id={cat.pk}; buyer stress-buyer@example.com / stress12345!; "
+                          f"registration {reg.reference}")
+
+    def _registration_event(self, org, buyer, starts):
+        """A registration event whose form has every question type with worst-case wording."""
+        from apps.registrations.services import submit_registration
+
+        def pair(en, bn=LONG_BN):
+            return {"en": en, "bn": bn}
+
+        options = [{"id": f"o_stress{i}", "label": pair((f"Option {i} " + LONG_WORD)[:200], LONG_BN[:200])} for i in range(6)]
+        event = Event.objects.create(
+            organizer=org, slug="stress-registration", kind=Event.Kind.REGISTRATION, title=LONG_EN[:200],
+            title_en=LONG_EN[:200], title_bn=LONG_BN_SENTENCE[:200], status=Event.Status.ON_SALE, starts_at=starts,
+            venue_name=LONG_EN[:200], venue_name_en=LONG_EN[:200], city="Dhaka", register_button_text_en=LONG_WORD[:40],
+            register_button_text_bn=LONG_BN[:40],
+        )
+        tiers = [TicketType.objects.create(event=event, name=(f"Group {i} " + LONG_WORD)[:120], name_bn=LONG_BN[:120],
+                                           description_en=LONG_EN, price=Decimal("1250000.50") if i else Decimal("0"),
+                                           stock=50, sort_order=i) for i in range(3)]
+        questions = [{"id": f"q_stress_{t}", "type": t, "label": pair((LONG_EN + " " + LONG_WORD)[:300], LONG_BN_SENTENCE[:300]),
+                      "help": pair(LONG_EN + " " + LONG_WORD, LONG_BN_SENTENCE), "required": True, "for_options": []}
+                     for t in ("section", "short_text", "paragraph", "multiple_choice", "checkboxes", "dropdown", "date",
+                               "time", "linear_scale", "file")]
+        for q in questions:
+            if q["type"] in ("multiple_choice", "checkboxes", "dropdown"):
+                q["options"], q["other"] = options, q["type"] != "dropdown"
+            if q["type"] == "linear_scale":
+                q["scale"] = {"min": 0, "max": 10, "min_label": pair(LONG_WORD[:60]), "max_label": pair(LONG_WORD[:60])}
+            if q["type"] == "file":
+                q["file"], q["required"] = {"kinds": ["image", "pdf"], "max_mb": 10}, False
+        questions[2]["for_options"] = [tiers[1].pk]
+        event.registration_form = {"version": 1, "title": pair(LONG_EN[:200], LONG_BN_SENTENCE[:200]),
+                                   "description": pair((LONG_EN + " " + LONG_WORD) * 2, LONG_BN_SENTENCE), "questions": questions}
+        event.save()
+        answers = {"q_stress_short_text": LONG_WORD, "q_stress_multiple_choice": {"other": LONG_WORD},
+                   "q_stress_checkboxes": [o["id"] for o in options], "q_stress_dropdown": options[0]["id"],
+                   "q_stress_date": "2001-01-01", "q_stress_time": "09:30", "q_stress_linear_scale": 10}
+        return submit_registration(user=buyer, event=event, option=tiers[0], name=("Buyer " + LONG_WORD)[:150],
+                                   phone="01999999992", email=buyer.email, answers=answers)

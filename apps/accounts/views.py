@@ -81,13 +81,20 @@ def order_pdf(request, reference):
 @login_required
 @private_no_store
 def orders(request):
+    from apps.registrations.models import Registration
+
     qs = (
         Order.objects.filter(user=request.user)
         .exclude(status=Order.Status.CANCELLED)
         .select_related("event")
         .prefetch_related("items__ticket_type")
     )
-    return render(request, "accounts/orders.html", {"orders": qs})
+    registrations = (
+        Registration.objects.filter(user=request.user)
+        .exclude(status=Registration.Status.CANCELLED)
+        .select_related("event", "ticket_type")
+    )
+    return render(request, "accounts/orders.html", {"orders": qs, "registrations": registrations})
 
 
 @login_required

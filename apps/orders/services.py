@@ -120,13 +120,18 @@ def start_checkout(
     buyer_phone: str,
     delivery_email: str,
     language: str = "en",
+    honour_sales_window: bool = True,
 ) -> Order:
+    """`honour_sales_window=False` is for registrations an admin already approved: they may pay
+    after sales close, but stock and the one-per-person rule still apply."""
     quantities = {int(k): int(v) for k, v in quantities.items() if int(v) > 0}
     if not quantities:
         raise CheckoutError(_("Choose at least one ticket."))
 
     event = Event.objects.select_related("organizer").get(pk=event.pk)
-    if not event.is_purchasable:
+    if honour_sales_window and not event.is_purchasable:
+        raise CheckoutError(_("Tickets for this event are not on sale right now."))
+    if event.status in (Event.Status.DRAFT, Event.Status.ENDED, Event.Status.CANCELLED):
         raise CheckoutError(_("Tickets for this event are not on sale right now."))
     if sum(quantities.values()) > event.max_tickets_per_order:
         raise CheckoutError(
@@ -148,7 +153,7 @@ def start_checkout(
     subtotal = Decimal("0")
     for tt_id, qty in quantities.items():
         tt = locked[tt_id]
-        if not tt.is_on_sale_now:
+        if honour_sales_window and not tt.is_on_sale_now:
             raise CheckoutError(_("“%(name)s” is not on sale right now.") % {"name": tt.name})
         if qty > tt.effective_max_per_order:
             raise CheckoutError(
@@ -207,7 +212,7 @@ def start_checkout(
     if order.is_free:
         from apps.payments.services import fulfill_free_order
 
-        fulfill_free_order(order)
+        order = fulfill_free_order(order)  # the paid order, not this now-stale "awaiting payment" copy
     return order
 
 

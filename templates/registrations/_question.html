@@ -1,0 +1,91 @@
+{% load i18n nexo %}
+{# One question of a registration form. `q` comes from registrations.views._question_views. #}
+{% with st=q.state err=q.error %}
+{% if q.type == "section" %}
+<div class="pt-6 first:pt-0" {% if q.for_options %}x-show="applies('{{ q.for_options }}')"{% endif %}>
+  <div class="h-1 w-12 rounded-full bg-brand"></div>
+  {% if q.label %}<h2 class="mt-4 text-xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{{ q.label }}</h2>{% endif %}
+  {% if q.help %}<p class="mt-1.5 whitespace-pre-line text-muted [overflow-wrap:anywhere]">{{ q.help }}</p>{% endif %}
+</div>
+{% else %}
+<section id="q-{{ q.id }}" class="card scroll-mt-24 p-5 transition-shadow sm:p-7 {% if err %}ring-danger/50{% endif %}" {% if q.for_options %}x-show="applies('{{ q.for_options }}')" x-transition.opacity{% endif %}>
+  <fieldset class="min-w-0" {% if q.for_options %}:disabled="!applies('{{ q.for_options }}')"{% endif %}>
+    {% if q.type == "multiple_choice" or q.type == "checkboxes" or q.type == "linear_scale" %}
+    <legend class="float-left w-full text-base font-semibold leading-snug [overflow-wrap:anywhere]">{{ q.label }}{% if q.required %}<span class="text-danger" aria-hidden="true"> *</span><span class="sr-only"> ({% translate "required" %})</span>{% endif %}</legend>
+    {% else %}
+    <label for="id_{{ q.name }}" class="block text-base font-semibold leading-snug [overflow-wrap:anywhere]">{{ q.label }}{% if q.required %}<span class="text-danger" aria-hidden="true"> *</span><span class="sr-only"> ({% translate "required" %})</span>{% endif %}</label>
+    {% endif %}
+    {% if q.help %}<p id="help-{{ q.id }}" class="clear-both mt-1.5 whitespace-pre-line text-sm text-muted [overflow-wrap:anywhere]">{{ q.help }}</p>{% endif %}
+
+    <div class="clear-both">
+    {% if q.type == "short_text" %}
+      <input type="{% if q.validation == 'email' %}email{% elif q.validation == 'phone' %}tel{% elif q.validation == 'url' %}url{% else %}text{% endif %}"
+             id="id_{{ q.name }}" name="{{ q.name }}" value="{{ st.value }}" maxlength="500" class="input mt-3"
+             {% if q.validation == "number" %}inputmode="decimal"{% elif q.validation == "phone" %}inputmode="tel" autocomplete="tel"{% elif q.validation == "email" %}autocomplete="email"{% elif q.validation == "url" %}inputmode="url"{% endif %}
+             {% if q.validation == "phone" %}placeholder="01XXXXXXXXX"{% elif q.validation == "url" %}placeholder="https://"{% endif %}
+             {% if q.required %}required{% endif %} {% if err %}aria-invalid="true"{% endif %}
+             aria-describedby="{% if q.help %}help-{{ q.id }} {% endif %}{% if err %}err-{{ q.id }}{% endif %}">
+    {% elif q.type == "paragraph" %}
+      <textarea id="id_{{ q.name }}" name="{{ q.name }}" rows="3" maxlength="5000" class="input mt-3 min-h-28 [field-sizing:content]"
+                {% if q.required %}required{% endif %} {% if err %}aria-invalid="true"{% endif %}
+                aria-describedby="{% if q.help %}help-{{ q.id }} {% endif %}{% if err %}err-{{ q.id }}{% endif %}">{{ st.value }}</textarea>
+    {% elif q.type == "multiple_choice" or q.type == "checkboxes" %}
+      <div class="mt-3 grid gap-1">
+        {% for o in q.options %}
+        <label class="flex cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[.04] has-[:checked]:bg-brand/[.08]">
+          <input type="{% if q.type == 'checkboxes' %}checkbox{% else %}radio{% endif %}" name="{{ q.name }}" value="{{ o.id }}" class="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0"
+                 {% if o.id in st.values %}checked{% endif %} {% if q.required and q.type == "multiple_choice" %}required{% endif %}>
+          <span class="min-w-0 [overflow-wrap:anywhere]">{{ o.label }}</span>
+        </label>
+        {% endfor %}
+        {% if q.other %}
+        <label class="flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[.04] has-[:checked]:bg-brand/[.08]">
+          <input type="{% if q.type == 'checkboxes' %}checkbox{% else %}radio{% endif %}" name="{{ q.name }}" value="__other__" class="h-[1.125rem] w-[1.125rem] shrink-0" {% if st.is_other %}checked{% endif %}>
+          <span class="shrink-0">{% translate "Other:" %}</span>
+          <input type="text" name="{{ q.name }}_other" value="{{ st.other }}" maxlength="300" aria-label="{% translate 'Other' %}"
+                 class="min-w-0 flex-1 basis-32 border-b border-line-strong bg-transparent py-1 outline-none transition-colors focus:border-brand"
+                 @input="if ($event.target.value) $event.target.parentElement.querySelector('input[value=__other__]').checked = true">
+        </label>
+        {% endif %}
+      </div>
+    {% elif q.type == "dropdown" %}
+      <select id="id_{{ q.name }}" name="{{ q.name }}" class="input mt-3 sm:max-w-sm" {% if q.required %}required{% endif %} {% if err %}aria-invalid="true"{% endif %}
+              aria-describedby="{% if q.help %}help-{{ q.id }} {% endif %}{% if err %}err-{{ q.id }}{% endif %}">
+        <option value="">{% translate "Choose" %}</option>
+        {% for o in q.options %}<option value="{{ o.id }}" {% if st.value == o.id %}selected{% endif %}>{{ o.label }}</option>{% endfor %}
+      </select>
+    {% elif q.type == "date" %}
+      <input type="date" id="id_{{ q.name }}" name="{{ q.name }}" value="{{ st.value }}" class="input mt-3 sm:max-w-xs" {% if q.required %}required{% endif %} {% if err %}aria-invalid="true"{% endif %}>
+    {% elif q.type == "time" %}
+      <input type="time" id="id_{{ q.name }}" name="{{ q.name }}" value="{{ st.value }}" class="input mt-3 sm:max-w-[12rem]" {% if q.required %}required{% endif %} {% if err %}aria-invalid="true"{% endif %}>
+    {% elif q.type == "linear_scale" %}
+      <div class="mt-4 flex items-center gap-3">
+        {% if q.min_label %}<span class="hidden min-w-0 max-w-[8rem] shrink text-right text-sm text-muted [overflow-wrap:anywhere] sm:block">{{ q.min_label }}</span>{% endif %}
+        <div class="grid min-w-0 flex-1 sm:max-w-[34rem]" style="grid-template-columns: repeat({{ q.scale|length }}, minmax(0, 1fr))">
+          {% for n in q.scale %}
+          <label class="grid cursor-pointer justify-items-center gap-1.5 rounded-xl px-0.5 py-2 transition-colors hover:bg-white/[.04] sm:px-3">
+            <span class="text-sm tabular-nums text-muted">{{ n|bn_digits }}</span>
+            <input type="radio" name="{{ q.name }}" value="{{ n }}" class="h-4 w-4 sm:h-5 sm:w-5" {% if st.value|stringformat:"s" == n|stringformat:"s" %}checked{% endif %} {% if q.required %}required{% endif %}>
+          </label>
+          {% endfor %}
+        </div>
+        {% if q.max_label %}<span class="hidden min-w-0 max-w-[8rem] shrink text-sm text-muted [overflow-wrap:anywhere] sm:block">{{ q.max_label }}</span>{% endif %}
+      </div>
+      {% if q.min_label or q.max_label %}<div class="mt-1 flex justify-between gap-4 text-xs text-muted sm:hidden"><span class="min-w-0 [overflow-wrap:anywhere]">{{ q.min_label }}</span><span class="min-w-0 text-right [overflow-wrap:anywhere]">{{ q.max_label }}</span></div>{% endif %}
+    {% elif q.type == "file" %}
+      <div class="mt-4" x-data="{ name: '' }">
+        <label class="inline-flex max-w-full cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-brand-fg ring-1 ring-inset ring-white/15 transition hover:bg-white/[.06] focus-within:ring-2 focus-within:ring-brand">
+          {% icon "upload" "w-4 h-4 shrink-0" %}<span class="truncate" x-text="name || '{% translate "Add file" as t %}{{ t|escapejs }}'">{% translate "Add file" %}</span>
+          <input type="file" id="id_{{ q.name }}" name="{{ q.name }}" accept="{{ q.accept }}" class="sr-only"
+                 @change="name = $event.target.files[0] ? $event.target.files[0].name : ''" {% if q.required %}required{% endif %}
+                 aria-describedby="filehint-{{ q.id }}{% if err %} err-{{ q.id }}{% endif %}">
+        </label>
+        <p id="filehint-{{ q.id }}" class="mt-2 text-xs text-subtle">{% if "pdf" in q.kinds and "image" in q.kinds %}{% blocktranslate with mb=q.max_mb %}PDF or image (JPG, PNG, WebP), up to {{ mb }} MB{% endblocktranslate %}{% elif "pdf" in q.kinds %}{% blocktranslate with mb=q.max_mb %}PDF, up to {{ mb }} MB{% endblocktranslate %}{% else %}{% blocktranslate with mb=q.max_mb %}Image (JPG, PNG, WebP), up to {{ mb }} MB{% endblocktranslate %}{% endif %}</p>
+      </div>
+    {% endif %}
+    {% if err %}<p id="err-{{ q.id }}" class="field-error flex items-center gap-1.5" role="alert">{% icon "alert" "w-4 h-4 shrink-0" %}{{ err }}</p>{% endif %}
+    </div>
+  </fieldset>
+</section>
+{% endif %}
+{% endwith %}

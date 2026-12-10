@@ -1,0 +1,13 @@
+{% load i18n %}{% if kind == "received" %}{% blocktranslate with name=reg.name %}Hi {{ name }}, thanks for registering. The organizer reviews every registration, and we'll email you again as soon as yours is approved.{% endblocktranslate %}{% elif kind == "approved" %}{% blocktranslate with name=reg.name %}Hi {{ name }}, good news: your registration is approved. Pay now to confirm your place and get your pass.{% endblocktranslate %}{% else %}{% blocktranslate with name=reg.name %}Hi {{ name }}, we're sorry: your registration wasn't approved this time.{% endblocktranslate %}{% endif %}
+{% if reg.review_note %}
+{{ reg.review_note }}
+{% endif %}
+{% translate "Event" %}: {{ event.title }}
+{% translate "Registration" %}: {{ reg.reference }}
+{% translate "Option" %}: {{ reg.ticket_type.name }}
+{% translate "Date" %}: {{ event.starts_at|date:"l, j F Y · g:i A" }}
+{% translate "Venue" %}: {{ event.place }}
+{% if kind != "rejected" %}
+{{ link }}
+{% endif %}
+— {{ sitecfg.site_name }}

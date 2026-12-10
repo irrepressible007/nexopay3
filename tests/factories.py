@@ -72,3 +72,40 @@ class TicketTypeFactory(factory.django.DjangoModelFactory):
     name = factory.Sequence(lambda n: f"Ticket {n}")
     price = Decimal("500.00")
     stock = 100
+
+
+def registration_form(*questions):
+    """A registration form (Event.registration_form) holding the given questions."""
+    return {"version": 1, "title": {"en": "Sign up", "bn": ""}, "description": {"en": "", "bn": ""},
+            "questions": list(questions)}
+
+
+def question(qid, qtype="short_text", label="Institution", **extra):
+    q = {"id": qid, "type": qtype, "label": {"en": label, "bn": ""}, "help": {"en": "", "bn": ""},
+         "required": False, "for_options": []}
+    q.update(extra)
+    return q
+
+
+class RegistrationEventFactory(EventFactory):
+    kind = Event.Kind.REGISTRATION
+    registration_form = factory.LazyFunction(
+        lambda: registration_form(question("q_inst", required=True),
+                                  question("q_size", "dropdown", "T-shirt size",
+                                           options=[{"id": "o_m", "label": {"en": "M", "bn": ""}},
+                                                    {"id": "o_l", "label": {"en": "L", "bn": ""}}]))
+    )
+
+
+class RegistrationFactory(factory.django.DjangoModelFactory):
+    class Meta:
+        model = "registrations.Registration"
+
+    event = factory.SubFactory(RegistrationEventFactory)
+    ticket_type = factory.LazyAttribute(lambda r: TicketTypeFactory(event=r.event, price=Decimal("0")))
+    user = factory.SubFactory(UserFactory)
+    name = factory.LazyAttribute(lambda r: r.user.full_name)
+    phone = "+8801712345678"
+    email = factory.LazyAttribute(lambda r: r.user.email)
+    answers = factory.LazyFunction(lambda: {"q_inst": "Dhaka College"})
+    questions = factory.LazyAttribute(lambda r: r.event.registration_form["questions"])

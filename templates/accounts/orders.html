@@ -5,6 +5,27 @@
 <div class="container-x py-10 sm:py-12">
   <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{% translate "Orders" %}</h1>
   <div class="mt-6">{% include "accounts/_nav.html" %}</div>
+  {% if registrations %}
+  <h2 class="mb-3 text-lg font-bold">{% translate "Registrations" %}</h2>
+  <div class="card mb-10 divide-y divide-line">
+    {% for r in registrations %}
+    <a href="{{ r.get_absolute_url }}" style="--i: {{ forloop.counter0 }}" class="reveal group flex flex-col gap-2 p-5 transition-colors hover:bg-white/[.03] sm:flex-row sm:items-center sm:gap-6">
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-semibold">{{ r.event.title }}</p>
+        <p class="mt-0.5 text-sm text-muted"><span class="font-mono">{{ r.reference }}</span> · {{ r.created_at|date:"j M Y"|bn_digits }}</p>
+        <p class="truncate text-sm text-subtle">{{ r.ticket_type.name }}</p>
+      </div>
+      <div class="flex items-center gap-4">
+        {% if r.status == "confirmed" %}<span class="badge bg-success/15 text-success">{{ r.get_status_display }}</span>
+        {% elif r.status == "pending_review" or r.status == "approved" %}<span class="badge bg-warning/15 text-warning">{{ r.get_status_display }}</span>
+        {% else %}<span class="badge bg-white/10 text-muted">{{ r.get_status_display }}</span>{% endif %}
+        <span class="text-subtle transition-transform group-hover:translate-x-0.5">{% icon "chevron-right" "w-5 h-5" %}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% if orders %}<h2 class="mb-3 text-lg font-bold">{% translate "Orders" %}</h2>{% endif %}
+  {% endif %}
   {% if orders %}
   <div class="card divide-y divide-line">
     {% for o in orders %}
@@ -23,7 +44,7 @@
     </a>
     {% endfor %}
   </div>
-  {% else %}
+  {% elif not registrations %}
   <div class="grid place-items-center rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
     <span class="grid h-14 w-14 animate-float-y place-items-center rounded-full bg-white/[.06] text-muted">{% icon "calendar" "w-6 h-6" %}</span>
     <p class="mt-4 text-muted">{% translate "You haven't placed any orders yet." %}</p>

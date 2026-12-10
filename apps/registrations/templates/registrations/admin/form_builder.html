@@ -1,0 +1,5 @@
+<div class="fb" data-input="{{ widget.attrs.id }}" data-config="{{ config_id }}">
+  <textarea name="{{ widget.name }}" id="{{ widget.attrs.id }}" hidden>{{ widget.value }}</textarea>
+  {{ config|json_script:config_id }}
+  <noscript><p class="fb-noscript">The form builder needs JavaScript.</p></noscript>
+</div>

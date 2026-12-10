@@ -10,7 +10,7 @@ class CategoryTR(TranslationOptions):
 
 @register(Event)
 class EventTR(TranslationOptions):
-    fields = ("title", "summary", "description", "terms_and_conditions", "venue_name")
+    fields = ("title", "summary", "description", "terms_and_conditions", "venue_name", "register_button_text")
 
 
 @register(TicketType)

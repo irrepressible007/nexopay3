@@ -151,6 +151,10 @@ def _fulfil(order: Order, attempt: PaymentAttempt) -> None:
     Ticket.objects.bulk_create(tickets)
     order.event.refresh_sold_out_status()
 
+    from apps.registrations.services import order_paid
+
+    order_paid(order)  # a registration waiting for this payment is now confirmed
+
     from apps.tickets.tasks import deliver_order_tickets
 
     order_pk = order.pk

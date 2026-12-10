@@ -4258,3 +4258,793 @@ msgstr "সাধারণ জিজ্ঞাসা পড়ুন"
 #: templates/support/contact.html:29
 msgid "Send message"
 msgstr "বার্তা পাঠান"
+
+#: nexopay\settings\base.py
+msgid "Registrations"
+msgstr "রেজিস্ট্রেশন"
+
+#: apps\accounts\forms.py
+msgid "At least 8 characters, not all numbers, and not a common password."
+msgstr "অন্তত ৮ অক্ষর, শুধু সংখ্যা নয়, আর খুব প্রচলিত পাসওয়ার্ড নয়।"
+
+#: apps\events\admin.py
+msgid "Registration"
+msgstr "রেজিস্ট্রেশন"
+
+#: apps\events\admin.py
+msgid ""
+"People can't register yet: add at least one option on the Ticket types tab "
+"(for example “Participant”, price 0, with the number of places)."
+msgstr ""
+"এখনো কেউ রেজিস্টার করতে পারবেন না: টিকিটের ধরন ট্যাবে অন্তত একটি অপশন যোগ "
+"করুন (যেমন “অংশগ্রহণকারী”, দাম ০, আসনসংখ্যা সহ)।"
+
+#: apps\events\models.py
+msgid "web address"
+msgstr "ওয়েব ঠিকানা"
+
+#: apps\events\models.py
+msgid "how people join"
+msgstr "অংশগ্রহণের ধরন"
+
+#: apps\events\models.py
+msgid "registration form"
+msgstr "রেজিস্ট্রেশন ফর্ম"
+
+#: apps\events\models.py
+msgid "review each registration first"
+msgstr "প্রতিটি রেজিস্ট্রেশন আগে যাচাই করুন"
+
+#: apps\events\models.py
+msgid "register button text"
+msgstr "রেজিস্টার বাটনের লেখা"
+
+#: apps\events\models.py
+msgid "Sell tickets"
+msgstr "টিকিট বিক্রি"
+
+#: apps\events\models.py
+msgid "Registration form"
+msgstr "রেজিস্ট্রেশন ফর্ম"
+
+#: apps\events\models.py
+msgid ""
+"Made from the English title as you type. Leave it empty and it is filled in "
+"when you save."
+msgstr ""
+"ইংরেজি শিরোনাম লিখতে লিখতেই তৈরি হয়। খালি রাখলে সেভ করার সময় নিজে থেকে বসে"
+" যাবে।"
+
+#: apps\events\models.py
+msgid ""
+"Registration form: people answer your questions (and pay, if their option "
+"has a price) to get their pass. Build the form on the Registration tab."
+msgstr ""
+"রেজিস্ট্রেশন ফর্ম: অংশগ্রহণকারীরা আপনার প্রশ্নের উত্তর দিয়ে (আর অপশনের দাম "
+"থাকলে পেমেন্ট করে) পাস পান। ফর্মটি রেজিস্ট্রেশন ট্যাবে তৈরি করুন।"
+
+#: apps\events\models.py
+msgid ""
+"Off: people are confirmed as soon as they register (and pay). On: "
+"registrations wait for approval in Registrations; the pass, or the request "
+"to pay, is emailed when you approve."
+msgstr ""
+"বন্ধ: রেজিস্ট্রেশন (ও পেমেন্ট) করার সঙ্গে সঙ্গে নিশ্চিত। চালু: "
+"রেজিস্ট্রেশনগুলো অনুমোদনের অপেক্ষায় থাকে; আপনি অনুমোদন দিলে পাস বা "
+"পেমেন্টের লিংক ইমেইলে যায়।"
+
+#: apps\events\models.py
+msgid "Optional, e.g. “Apply now”. Empty: “Register now”."
+msgstr "ঐচ্ছিক, যেমন “এখনই আবেদন করুন”। খালি রাখলে: “এখনই রেজিস্টার করুন”।"
+
+#: apps\events\models.py
+msgid "Register now"
+msgstr "এখনই রেজিস্টার করুন"
+
+#: apps\registrations\admin.py
+msgid "Answers"
+msgstr "উত্তর"
+
+#: apps\registrations\admin.py
+msgid "Review"
+msgstr "যাচাই"
+
+#: apps\registrations\admin.py
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+#: apps\registrations\admin.py
+msgid "No answers to the event's own questions."
+msgstr "ইভেন্টের নিজস্ব প্রশ্নের কোনো উত্তর নেই।"
+
+#: apps\registrations\admin.py
+msgid "Approve selected"
+msgstr "বাছাই করাগুলো অনুমোদন দিন"
+
+#: apps\registrations\admin.py
+msgid "Reject selected"
+msgstr "বাছাই করাগুলো বাতিল করুন"
+
+#: apps\registrations\admin.py
+msgid "View as the person sees it"
+msgstr "অংশগ্রহণকারী যেভাবে দেখেন"
+
+#: apps\registrations\admin.py
+msgid "Export answers to CSV (opens in Excel)"
+msgstr "উত্তরগুলো CSV-তে এক্সপোর্ট করুন (এক্সেলে খোলে)"
+
+#: apps\registrations\admin.py
+msgid ""
+"Nothing to approve: only registrations waiting for review can be approved."
+msgstr ""
+"অনুমোদনের কিছু নেই: শুধু যাচাইয়ের অপেক্ষায় থাকা রেজিস্ট্রেশন অনুমোদন "
+"দেওয়া যায়।"
+
+#: apps\registrations\admin.py
+msgid ""
+"Nothing to reject. Confirmed (paid) registrations are cancelled by refunding"
+" their order."
+msgstr ""
+"বাতিলের কিছু নেই। নিশ্চিত (পেমেন্ট করা) রেজিস্ট্রেশন বাতিল করতে হলে অর্ডারটি"
+" রিফান্ড করুন।"
+
+#: apps\registrations\admin.py
+msgid ""
+"%(n)s registration(s) approved. Free ones got their pass; paid ones were "
+"emailed a link to pay."
+msgstr ""
+"%(n)sটি রেজিস্ট্রেশন অনুমোদিত। ফ্রি অপশনের পাস চলে গেছে; পেইড অপশনে "
+"পেমেন্টের লিংক ইমেইল করা হয়েছে।"
+
+#: apps\registrations\admin.py
+msgid "%(n)s registration(s) rejected and emailed."
+msgstr "%(n)sটি রেজিস্ট্রেশন বাতিল করে ইমেইলে জানানো হয়েছে।"
+
+#: apps\registrations\admin.py
+msgid "Reference"
+msgstr "রেফারেন্স"
+
+#: apps\registrations\admin.py
+msgid "Option"
+msgstr "অপশন"
+
+#: apps\registrations\admin.py
+msgid "Registered"
+msgstr "রেজিস্টার্ড"
+
+#: apps\registrations\models.py
+msgid "reference"
+msgstr "রেফারেন্স"
+
+#: apps\registrations\models.py
+msgid "status"
+msgstr "অবস্থা"
+
+#: apps\registrations\models.py
+msgid "answers"
+msgstr "উত্তর"
+
+#: apps\registrations\models.py
+msgid "note to the person"
+msgstr "অংশগ্রহণকারীর জন্য বার্তা"
+
+#: apps\registrations\models.py
+msgid "reviewed"
+msgstr "যাচাইয়ের সময়"
+
+#: apps\registrations\models.py
+msgid "registration"
+msgstr "রেজিস্ট্রেশন"
+
+#: apps\registrations\models.py
+msgid "registrations"
+msgstr "রেজিস্ট্রেশন"
+
+#: apps\registrations\models.py
+msgid "Waiting for review"
+msgstr "যাচাইয়ের অপেক্ষায়"
+
+#: apps\registrations\models.py
+msgid "Confirmed"
+msgstr "নিশ্চিত"
+
+#: apps\registrations\models.py
+msgid "Not approved"
+msgstr "অনুমোদিত হয়নি"
+
+#: apps\registrations\models.py
+msgid "option"
+msgstr "অপশন"
+
+#: apps\registrations\models.py
+msgid "account"
+msgstr "অ্যাকাউন্ট"
+
+#: apps\registrations\models.py
+msgid ""
+"Optional. Included in the email when you reject (or approve) this "
+"registration."
+msgstr "ঐচ্ছিক। রেজিস্ট্রেশনটি বাতিল (বা অনুমোদন) করলে ইমেইলে এই বার্তা যাবে।"
+
+#: apps\registrations\models.py
+msgid "reviewed by"
+msgstr "যাচাই করেছেন"
+
+#: apps\registrations\schema.py
+msgid "Short answer"
+msgstr "সংক্ষিপ্ত উত্তর"
+
+#: apps\registrations\schema.py
+msgid "Paragraph"
+msgstr "অনুচ্ছেদ"
+
+#: apps\registrations\schema.py
+msgid "Multiple choice"
+msgstr "একটি বেছে নিন"
+
+#: apps\registrations\schema.py
+msgid "Checkboxes"
+msgstr "চেকবক্স"
+
+#: apps\registrations\schema.py
+msgid "Dropdown"
+msgstr "ড্রপডাউন"
+
+#: apps\registrations\schema.py
+msgid "Time"
+msgstr "সময়"
+
+#: apps\registrations\schema.py
+msgid "Linear scale"
+msgstr "রেটিং স্কেল"
+
+#: apps\registrations\schema.py
+msgid "File upload"
+msgstr "ফাইল আপলোড"
+
+#: apps\registrations\schema.py
+msgid "Title and description"
+msgstr "শিরোনাম ও বিবরণ"
+
+#: apps\registrations\schema.py
+msgid "Any text"
+msgstr "যেকোনো লেখা"
+
+#: apps\registrations\schema.py
+msgid "Number"
+msgstr "সংখ্যা"
+
+#: apps\registrations\schema.py
+msgid "Link (URL)"
+msgstr "লিংক (URL)"
+
+#: apps\registrations\schema.py
+msgid "Please fill in your “Other” answer."
+msgstr "আপনার “অন্যান্য” উত্তরটি লিখুন।"
+
+#: apps\registrations\schema.py
+msgid "Choose from the options given."
+msgstr "দেওয়া অপশনগুলো থেকে বেছে নিন।"
+
+#: apps\registrations\schema.py
+msgid "Choose a value on the scale."
+msgstr "স্কেল থেকে একটি মান বেছে নিন।"
+
+#: apps\registrations\schema.py
+msgid "Enter a number."
+msgstr "একটি সংখ্যা লিখুন।"
+
+#: apps\registrations\schema.py
+msgid "This question is required."
+msgstr "এই প্রশ্নের উত্তর দেওয়া আবশ্যক।"
+
+#: apps\registrations\schema.py
+msgid "Enter a valid date."
+msgstr "সঠিক তারিখ দিন।"
+
+#: apps\registrations\schema.py
+msgid "Enter a valid time."
+msgstr "সঠিক সময় দিন।"
+
+#: apps\registrations\schema.py
+msgid "Enter a valid link, e.g. https://example.com"
+msgstr "সঠিক লিংক দিন, যেমন https://example.com"
+
+#: apps\registrations\schema.py
+msgid "Question %(n)s has no question text."
+msgstr "%(n)s নম্বর প্রশ্নে প্রশ্নের লেখা নেই।"
+
+#: apps\registrations\schema.py
+msgid "Question %(n)s (“%(q)s”) needs at least one option."
+msgstr "%(n)s নম্বর প্রশ্নে (“%(q)s”) অন্তত একটি অপশন লাগবে।"
+
+#: apps\registrations\schema.py
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: apps\registrations\services.py
+msgid "Choose one of this event's options."
+msgstr "এই ইভেন্টের একটি অপশন বেছে নিন।"
+
+#: apps\registrations\services.py
+msgid "You have already registered for “%(name)s”."
+msgstr "আপনি “%(name)s”-এর জন্য আগেই রেজিস্টার করেছেন।"
+
+#: apps\registrations\services.py
+msgid "“%(name)s” is full or closed."
+msgstr "“%(name)s” পূর্ণ হয়ে গেছে বা বন্ধ।"
+
+#: apps\registrations\services.py
+msgid "This registration doesn't need a payment."
+msgstr "এই রেজিস্ট্রেশনের জন্য পেমেন্ট লাগবে না।"
+
+#: apps\registrations\tasks.py
+msgid "We received your registration for %(event)s"
+msgstr "%(event)s-এর জন্য আপনার রেজিস্ট্রেশন পেয়েছি"
+
+#: apps\registrations\tasks.py
+msgid "You're approved for %(event)s: complete your registration"
+msgstr "%(event)s-এ আপনি অনুমোদিত: রেজিস্ট্রেশন সম্পন্ন করুন"
+
+#: apps\registrations\tasks.py
+msgid "Your registration for %(event)s"
+msgstr "%(event)s-এ আপনার রেজিস্ট্রেশন"
+
+#: apps\registrations\views.py
+msgid "This field is required."
+msgstr "এই ঘরটি পূরণ করা আবশ্যক।"
+
+#: apps\registrations\views.py
+msgid "Registration for this event isn't open."
+msgstr "এই ইভেন্টের রেজিস্ট্রেশন এখন খোলা নেই।"
+
+#: apps\registrations\views.py
+msgid "Choose an option."
+msgstr "একটি অপশন বেছে নিন।"
+
+#: apps\registrations\views.py
+msgid "Every option is full."
+msgstr "সব অপশন পূর্ণ হয়ে গেছে।"
+
+#: apps\registrations\views.py
+msgid "Enter a valid email address."
+msgstr "সঠিক ইমেইল ঠিকানা দিন।"
+
+#: apps\registrations\widgets.py
+msgid "Form title"
+msgstr "ফর্মের শিরোনাম"
+
+#: apps\registrations\widgets.py
+msgid "Form description"
+msgstr "ফর্মের বিবরণ"
+
+#: apps\registrations\widgets.py
+msgid "Question"
+msgstr "প্রশ্ন"
+
+#: apps\registrations\widgets.py
+msgid "Untitled question"
+msgstr "শিরোনামহীন প্রশ্ন"
+
+#: apps\registrations\widgets.py
+msgid "Description (optional)"
+msgstr "বিবরণ (ঐচ্ছিক)"
+
+#: apps\registrations\widgets.py
+msgid "Title"
+msgstr "শিরোনাম"
+
+#: apps\registrations\widgets.py
+msgid "Add option"
+msgstr "অপশন যোগ করুন"
+
+#: apps\registrations\widgets.py
+msgid "or"
+msgstr "অথবা"
+
+#: apps\registrations\widgets.py
+msgid "add “Other”"
+msgstr "“অন্যান্য” যোগ করুন"
+
+#: apps\registrations\widgets.py
+msgid "Other…"
+msgstr "অন্যান্য…"
+
+#: apps\registrations\widgets.py
+msgid "Required"
+msgstr "আবশ্যক"
+
+#: apps\registrations\widgets.py
+msgid "Delete"
+msgstr "মুছুন"
+
+#: apps\registrations\widgets.py
+msgid "Move up"
+msgstr "উপরে নিন"
+
+#: apps\registrations\widgets.py
+msgid "Move down"
+msgstr "নিচে নিন"
+
+#: apps\registrations\widgets.py
+msgid "Drag to move"
+msgstr "টেনে সরান"
+
+#: apps\registrations\widgets.py
+msgid "Add question"
+msgstr "প্রশ্ন যোগ করুন"
+
+#: apps\registrations\widgets.py
+msgid "Add title and description"
+msgstr "শিরোনাম ও বিবরণ যোগ করুন"
+
+#: apps\registrations\widgets.py
+msgid "Common questions"
+msgstr "প্রচলিত প্রশ্ন"
+
+#: apps\registrations\widgets.py
+msgid "Question deleted."
+msgstr "প্রশ্নটি মুছে ফেলা হয়েছে।"
+
+#: apps\registrations\widgets.py
+msgid "Undo"
+msgstr "ফিরিয়ে আনুন"
+
+#: apps\registrations\widgets.py
+msgid "Short answer text"
+msgstr "সংক্ষিপ্ত উত্তরের ঘর"
+
+#: apps\registrations\widgets.py
+msgid "Long answer text"
+msgstr "বড় উত্তরের ঘর"
+
+#: apps\registrations\widgets.py
+msgid "Answer must be"
+msgstr "উত্তর হতে হবে"
+
+#: apps\registrations\widgets.py
+msgid "to"
+msgstr "থেকে"
+
+#: apps\registrations\widgets.py
+msgid "Label (optional)"
+msgstr "লেবেল (ঐচ্ছিক)"
+
+#: apps\registrations\widgets.py
+msgid "Allow"
+msgstr "অনুমতি"
+
+#: apps\registrations\widgets.py
+msgid "Images (JPG, PNG, WebP)"
+msgstr "ছবি (JPG, PNG, WebP)"
+
+#: apps\registrations\widgets.py
+msgid "Maximum size"
+msgstr "সর্বোচ্চ আকার"
+
+#: apps\registrations\widgets.py
+msgid "Add file"
+msgstr "ফাইল যোগ করুন"
+
+#: apps\registrations\widgets.py
+msgid "Day, month, year"
+msgstr "দিন, মাস, বছর"
+
+#: apps\registrations\widgets.py
+msgid "Ask"
+msgstr "জিজ্ঞেস করুন"
+
+#: apps\registrations\widgets.py
+msgid "Everyone"
+msgstr "সবাইকে"
+
+#: apps\registrations\widgets.py
+msgid "Only for: %s"
+msgstr "শুধু: %s"
+
+#: apps\registrations\widgets.py
+msgid "Save the event once to ask some questions only for certain options."
+msgstr "কিছু প্রশ্ন শুধু নির্দিষ্ট অপশনের জন্য রাখতে ইভেন্টটি একবার সেভ করুন।"
+
+#: apps\registrations\widgets.py
+msgid ""
+"Options are this event's ticket types: each has its own price and number of "
+"places."
+msgstr ""
+"অপশন মানে এই ইভেন্টের টিকিটের ধরন: প্রতিটির নিজস্ব দাম ও আসনসংখ্যা আছে।"
+
+#: apps\registrations\widgets.py
+msgid "Always asked"
+msgstr "সবসময় জিজ্ঞেস করা হয়"
+
+#: apps\registrations\widgets.py
+msgid ""
+"Filled in from the person's account. Their pass and updates go to this "
+"email."
+msgstr "অংশগ্রহণকারীর অ্যাকাউন্ট থেকে পূরণ হয়। পাস ও আপডেট এই ইমেইলে যায়।"
+
+#: apps\registrations\widgets.py
+msgid "No questions yet. Add your own, or start from a common one."
+msgstr ""
+"এখনো কোনো প্রশ্ন নেই। নিজের প্রশ্ন যোগ করুন, অথবা প্রচলিত একটি দিয়ে শুরু "
+"করুন।"
+
+#: apps\registrations\widgets.py
+msgid "1 question"
+msgstr "১টি প্রশ্ন"
+
+#: apps\registrations\widgets.py
+msgid "%s questions"
+msgstr "%sটি প্রশ্ন"
+
+#: apps\registrations\widgets.py
+msgid ""
+"Typing the Bangla version. Anything left empty shows the English text to "
+"visitors."
+msgstr ""
+"বাংলা সংস্করণ লিখছেন। যা খালি থাকবে, দর্শকেরা সেখানে ইংরেজি লেখাটি দেখবেন।"
+
+#: apps\registrations\widgets.py
+msgid "Open the form"
+msgstr "ফর্মটি খুলুন"
+
+#: apps\registrations\widgets.py
+msgid "Shows the last saved version."
+msgstr "সবশেষ সেভ করা সংস্করণ দেখায়।"
+
+#: apps\registrations\widgets.py
+msgid ""
+"This event sells tickets, so this form isn't shown. To use it, set “How "
+"people join” to “Registration form” on the Basics tab."
+msgstr ""
+"এই ইভেন্টে টিকিট বিক্রি হয়, তাই ফর্মটি দেখানো হচ্ছে না। ব্যবহার করতে মূল "
+"তথ্য ট্যাবে “অংশগ্রহণের ধরন” থেকে “রেজিস্ট্রেশন ফর্ম” বেছে নিন।"
+
+#: apps\registrations\widgets.py
+msgid "Use the registration form"
+msgstr "রেজিস্ট্রেশন ফর্ম ব্যবহার করুন"
+
+#: apps\registrations\widgets.py
+msgid "Add the question text."
+msgstr "প্রশ্নের লেখা যোগ করুন।"
+
+#: apps\registrations\widgets.py
+msgid "Add at least one option."
+msgstr "অন্তত একটি অপশন যোগ করুন।"
+
+#: templates\emails\registration.html
+msgid "Registration received"
+msgstr "রেজিস্ট্রেশন পেয়েছি"
+
+#: templates\emails\registration.html
+msgid "About your registration"
+msgstr "আপনার রেজিস্ট্রেশন সম্পর্কে"
+
+#: templates\emails\registration.html
+msgid ""
+"Hi %(name)s, thanks for registering. The organizer reviews every "
+"registration, and we'll email you again as soon as yours is approved."
+msgstr ""
+"প্রিয় %(name)s, রেজিস্টার করার জন্য ধন্যবাদ। আয়োজক প্রতিটি রেজিস্ট্রেশন "
+"যাচাই করেন; আপনারটি অনুমোদিত হলেই আবার ইমেইল করব।"
+
+#: templates\emails\registration.html
+msgid ""
+"Hi %(name)s, good news: your registration is approved. Pay now to confirm "
+"your place and get your pass."
+msgstr ""
+"প্রিয় %(name)s, সুখবর: আপনার রেজিস্ট্রেশন অনুমোদিত হয়েছে। জায়গা নিশ্চিত "
+"করতে আর পাস পেতে এখনই পেমেন্ট করুন।"
+
+#: templates\emails\registration.html
+msgid "Hi %(name)s, we're sorry: your registration wasn't approved this time."
+msgstr "প্রিয় %(name)s, দুঃখিত: এবার আপনার রেজিস্ট্রেশন অনুমোদিত হয়নি।"
+
+#: templates\emails\registration.html
+msgid "Pay and get my pass"
+msgstr "পেমেন্ট করে পাস নিন"
+
+#: templates\emails\registration.html
+msgid "View my registration"
+msgstr "আমার রেজিস্ট্রেশন দেখুন"
+
+#: templates\emails\registration.html
+msgid "YOUR ANSWERS"
+msgstr "আপনার উত্তর"
+
+#: templates\orders\detail.html
+msgid "Your registration"
+msgstr "আপনার রেজিস্ট্রেশন"
+
+#: templates\orders\detail.html
+msgid "See your answers"
+msgstr "আপনার উত্তর দেখুন"
+
+#: templates\registrations\detail.html
+msgid "You're registered!"
+msgstr "আপনার রেজিস্ট্রেশন সম্পন্ন!"
+
+#: templates\registrations\detail.html
+msgid ""
+"Your pass is on its way to <strong class=\"text-text\">%(email)s</strong>, "
+"and always in your account."
+msgstr ""
+"আপনার পাস <strong class=\"text-text\">%(email)s</strong>-এ পাঠানো হচ্ছে, আর "
+"সবসময় আপনার অ্যাকাউন্টে থাকবে।"
+
+#: templates\registrations\detail.html
+msgid "Show my pass"
+msgstr "আমার পাস দেখুন"
+
+#: templates\registrations\detail.html
+msgid "Registration sent"
+msgstr "রেজিস্ট্রেশন পাঠানো হয়েছে"
+
+#: templates\registrations\detail.html
+msgid ""
+"The organizer will review your registration. We'll email <strong "
+"class=\"text-text\">%(email)s</strong> as soon as it's approved."
+msgstr ""
+"আয়োজক আপনার রেজিস্ট্রেশন যাচাই করবেন। অনুমোদিত হলেই <strong class=\"text-"
+"text\">%(email)s</strong>-এ ইমেইল করব।"
+
+#: templates\registrations\detail.html
+msgid "You'll pay after approval."
+msgstr "অনুমোদনের পরে পেমেন্ট করবেন।"
+
+#: templates\registrations\detail.html
+msgid "Pay to confirm your place and get your pass."
+msgstr "জায়গা নিশ্চিত করতে আর পাস পেতে পেমেন্ট করুন।"
+
+#: templates\registrations\detail.html
+msgid "Continue to payment"
+msgstr "পেমেন্টে যান"
+
+#: templates\registrations\detail.html
+msgid "Your registration wasn't approved"
+msgstr "আপনার রেজিস্ট্রেশন অনুমোদিত হয়নি"
+
+#: templates\registrations\detail.html
+msgid "This registration was cancelled"
+msgstr "এই রেজিস্ট্রেশন বাতিল হয়েছে"
+
+#: templates\registrations\detail.html
+msgid "Your answers"
+msgstr "আপনার উত্তর"
+
+#: templates\registrations\register.html
+msgid "Signed in as <span class=\"font-medium text-text\">%(email)s</span>"
+msgstr "<span class=\"font-medium text-text\">%(email)s</span> হিসেবে সাইন ইন করা"
+
+#: templates\registrations\register.html
+msgid "Preview: this event is a draft, so the form can't be sent yet."
+msgstr "প্রিভিউ: ইভেন্টটি এখনো খসড়া, তাই ফর্মটি এখন পাঠানো যাবে না।"
+
+#: templates\registrations\register.html
+msgid "You've already registered"
+msgstr "আপনি আগেই রেজিস্টার করেছেন"
+
+#: templates\registrations\register.html
+msgid "Please check the answer marked below."
+msgid_plural "Please check the %(n)s answers marked below."
+msgstr[0] "নিচে চিহ্নিত %(n)sটি উত্তর আরেকবার দেখুন।"
+msgstr[1] "নিচে চিহ্নিত %(n)sটি উত্তর আরেকবার দেখুন।"
+
+#: templates\registrations\register.html
+msgid "Files have to be chosen again after a correction."
+msgstr "সংশোধনের পরে ফাইলগুলো আবার বেছে দিতে হবে।"
+
+#: templates\registrations\register.html
+msgid "Choose your option"
+msgstr "আপনার অপশন বেছে নিন"
+
+#: templates\registrations\register.html
+msgid "Full"
+msgstr "পূর্ণ"
+
+#: templates\registrations\register.html
+msgid "Closed"
+msgstr "বন্ধ"
+
+#: templates\registrations\register.html
+msgid "Your pass and updates are sent here, and stay in your account."
+msgstr "আপনার পাস ও আপডেট এখানে পাঠানো হবে, আর অ্যাকাউন্টেও থাকবে।"
+
+#: templates\registrations\register.html
+msgid ""
+"The organizer reviews every registration. You'll get an email once it's "
+"approved."
+msgstr ""
+"আয়োজক প্রতিটি রেজিস্ট্রেশন যাচাই করেন। অনুমোদিত হলে আপনি ইমেইল পাবেন।"
+
+#: templates\registrations\register.html
+msgid ""
+"The organizer reviews every registration. Once it's approved, you'll get an "
+"email with a link to pay."
+msgstr ""
+"আয়োজক প্রতিটি রেজিস্ট্রেশন যাচাই করেন। অনুমোদিত হলে পেমেন্টের লিংকসহ ইমেইল "
+"পাবেন।"
+
+#: templates\registrations\register.html
+msgid "Submit registration"
+msgstr "রেজিস্ট্রেশন জমা দিন"
+
+#: templates\registrations\register.html
+msgid "Register and pay"
+msgstr "রেজিস্টার করে পেমেন্ট করুন"
+
+#: templates\registrations\register.html
+msgid "Sending…"
+msgstr "পাঠানো হচ্ছে…"
+
+#: templates\registrations\register.html
+msgid "Registration opens soon"
+msgstr "রেজিস্ট্রেশন শীঘ্রই শুরু হবে"
+
+#: templates\registrations\register.html
+msgid "Registration is full"
+msgstr "রেজিস্ট্রেশন পূর্ণ হয়ে গেছে"
+
+#: templates\registrations\register.html
+msgid "Registration is closed"
+msgstr "রেজিস্ট্রেশন বন্ধ"
+
+#: templates\registrations\_panel.html
+msgid "Open now"
+msgstr "এখন খোলা"
+
+#: templates\registrations\_panel.html
+msgid "You're registered"
+msgstr "রেজিস্ট্রেশন সম্পন্ন"
+
+#: templates\registrations\_panel.html
+msgid "Registration opens in"
+msgstr "রেজিস্ট্রেশন শুরু হতে বাকি"
+
+#: templates\registrations\_panel.html
+msgid "Register"
+msgstr "রেজিস্টার"
+
+#: templates\registrations\_panel.html
+msgid "The organizer reviews each registration"
+msgstr "আয়োজক প্রতিটি রেজিস্ট্রেশন যাচাই করেন"
+
+#: templates\registrations\_panel.html
+msgid "Takes a minute · Instant QR pass"
+msgstr "এক মিনিটেই শেষ · সঙ্গে সঙ্গে QR পাস"
+
+#: templates\registrations\_question.html
+msgid "required"
+msgstr "আবশ্যক"
+
+#: templates\registrations\_question.html
+msgid "Other:"
+msgstr "অন্যান্য:"
+
+#: templates\registrations\_question.html
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#: templates\registrations\_question.html
+msgid "PDF or image (JPG, PNG, WebP), up to %(mb)s MB"
+msgstr "PDF বা ছবি (JPG, PNG, WebP), সর্বোচ্চ %(mb)s MB"
+
+#: templates\registrations\_question.html
+msgid "PDF, up to %(mb)s MB"
+msgstr "PDF, সর্বোচ্চ %(mb)s MB"
+
+#: templates\registrations\_question.html
+msgid "Image (JPG, PNG, WebP), up to %(mb)s MB"
+msgstr "ছবি (JPG, PNG, WebP), সর্বোচ্চ %(mb)s MB"
+
+#: apps\registrations\admin.py
+msgid "Registered at"
+msgstr "রেজিস্ট্রেশনের সময়"
+
+#: apps\registrations\admin.py
+msgid "Save and approve"
+msgstr "সেভ করে অনুমোদন দিন"
+
+#: apps\registrations\admin.py
+msgid "Save and reject"
+msgstr "সেভ করে বাতিল করুন"

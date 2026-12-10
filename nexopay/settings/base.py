@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "apps.orders",
     "apps.tickets",
     "apps.payments",
+    "apps.registrations",
     "apps.cms",
     "apps.support",
 ]
@@ -294,6 +295,8 @@ ADMIN_NAVIGATION = [
              "badge_fn": "apps.core.admin_nav.events_on_sale", "permission": _perm("events.view_event")},
             {"title": _("Orders"), "icon": "receipt_long", "link": _admin("orders_order_changelist"),
              "badge_fn": "apps.core.admin_nav.orders_today", "permission": _perm("orders.view_order")},
+            {"title": _("Registrations"), "icon": "how_to_reg", "link": _admin("registrations_registration_changelist"),
+             "badge_fn": "apps.core.admin_nav.registrations_to_review", "permission": _perm("registrations.view_registration")},
             {"title": _("Tickets"), "icon": "confirmation_number", "link": _admin("tickets_ticket_changelist"),
              "permission": _perm("tickets.view_ticket")},
             {"title": _("Categories"), "icon": "category", "link": _admin("events_category_changelist"),

@@ -9,9 +9,13 @@ from django.utils.translation import gettext_lazy as _
 _BD_MOBILE = re.compile(r"^01[3-9]\d{8}$")
 
 
+_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
 def normalize_phone(raw: str) -> str:
-    """Return a Bangladeshi mobile number as +8801XXXXXXXXX or raise ValidationError."""
-    digits = re.sub(r"\D", "", raw or "")
+    """Return a Bangladeshi mobile number as +8801XXXXXXXXX or raise ValidationError.
+    Bangla digits (typed on a Bangla keyboard) are accepted too."""
+    digits = re.sub(r"[^0-9]", "", (raw or "").translate(_BN_DIGITS))
     if digits.startswith("880"):
         digits = digits[2:]
     if not _BD_MOBILE.match(digits):

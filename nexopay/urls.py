@@ -29,6 +29,7 @@ urlpatterns += i18n_patterns(
     path(settings.ADMIN_URL, admin.site.urls),
     path("accounts/", include("allauth.urls")),
     path("account/", include("apps.accounts.urls")),
+    path("", include("apps.registrations.urls")),  # events/<slug>/register/, registrations/<ref>/
     path("events/", include("apps.events.urls")),
     path("organizers/", include("apps.organizers.urls")),
     path("scan/", include("apps.tickets.scan_urls")),

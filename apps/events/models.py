@@ -78,9 +78,31 @@ class Event(TimeStampedModel):
         ENDED = "ended", _("Ended")
         CANCELLED = "cancelled", _("Cancelled")
 
+    class Kind(models.TextChoices):
+        TICKETS = "tickets", _("Sell tickets")
+        REGISTRATION = "registration", _("Registration form")
+
     organizer = models.ForeignKey("organizers.OrganizerProfile", on_delete=models.PROTECT, related_name="events")
     title = models.CharField(_("title"), max_length=200)
-    slug = models.SlugField(max_length=220, unique=True)
+    slug = models.SlugField(
+        _("web address"), max_length=220, unique=True,
+        help_text=_("Made from the English title as you type. Leave it empty and it is filled in when you save."),
+    )
+    kind = models.CharField(
+        _("how people join"), max_length=20, choices=Kind.choices, default=Kind.TICKETS,
+        help_text=_("Registration form: people answer your questions (and pay, if their option has a price) "
+                    "to get their pass. Build the form on the Registration tab."),
+    )
+    registration_form = models.JSONField(_("registration form"), default=dict, blank=True)
+    registration_review = models.BooleanField(
+        _("review each registration first"), default=False,
+        help_text=_("Off: people are confirmed as soon as they register (and pay). On: registrations wait for "
+                    "approval in Registrations; the pass, or the request to pay, is emailed when you approve."),
+    )
+    register_button_text = models.CharField(
+        _("register button text"), max_length=40, blank=True,
+        help_text=_("Optional, e.g. “Apply now”. Empty: “Register now”."),
+    )
     summary = models.CharField(_("short summary"), max_length=300, blank=True)
     description = models.TextField(_("description"), blank=True)
     terms_and_conditions = models.TextField(_("event terms & conditions"), blank=True)
@@ -136,6 +158,14 @@ class Event(TimeStampedModel):
         super().save(*args, **kwargs)
 
     # --- state helpers -----------------------------------------------------------
+    @property
+    def is_registration(self) -> bool:
+        return self.kind == self.Kind.REGISTRATION
+
+    @property
+    def register_label(self) -> str:
+        return self.register_button_text or str(_("Register now"))
+
     @property
     def place(self) -> str:
         """Where it happens, for display: the venue, "Online", or at least the city (never a wrong "Online")."""

@@ -227,14 +227,23 @@ def attendees_csv(request, slug):
     response["Content-Disposition"] = f'attachment; filename="{event.slug}-attendees.csv"'
     response.write("﻿")  # Excel-friendly UTF-8 (Bangla names)
     writer = csv.writer(response)
-    writer.writerow(["Ticket code", "Ticket type", "Status", "Name", "Email", "Phone", "Order", "Paid at", "Checked in at"])
+    # Registration events: one more column per question of the form, with each person's answer.
+    from apps.registrations.models import Registration
+    from apps.registrations.schema import answer_cell, answer_columns, tr
+    from apps.registrations.services import file_link
+
+    regs = {r.order_id: r for r in Registration.objects.filter(event=event, order__isnull=False).select_related("event")}
+    columns = answer_columns(list(regs.values())) if regs else []
+    writer.writerow(["Ticket code", "Ticket type", "Status", "Name", "Email", "Phone", "Order", "Paid at", "Checked in at"]
+                    + [tr(c.get("label")) for c in columns])
     for t in Ticket.objects.filter(event=event).select_related("ticket_type", "order").order_by("order__paid_at"):
+        reg = regs.get(t.order_id)
         writer.writerow([csv_safe(cell) for cell in [
             t.code, t.ticket_type.name, t.get_status_display(), t.holder_name or t.order.buyer_name,
             t.order.delivery_email, t.order.buyer_phone, t.order.reference,
             timezone.localtime(t.order.paid_at).strftime("%Y-%m-%d %H:%M") if t.order.paid_at else "",
             timezone.localtime(t.redeemed_at).strftime("%Y-%m-%d %H:%M") if t.redeemed_at else "",
-        ]])
+        ] + [answer_cell(reg, c, file_url=file_link) if reg else "" for c in columns]])
     return response
 
 
